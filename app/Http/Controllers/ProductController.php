@@ -27,7 +27,7 @@ class ProductController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return Inertia::render('product/index', [
+        return Inertia::render('products/index', [
             'products' => $products,
             'filters' => $request->only('search')
         ]);
@@ -56,7 +56,7 @@ class ProductController extends Controller
           type: 'in',
           quantity: $initialQuantity,
           reason: 'Stock initial (creation produit)',
-          createBy: $request->user()?->id
+          createdBy: $request->user()?->id
         );
 
         return to_route('products.index')->with('success', 'Produit creer');
